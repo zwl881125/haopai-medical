@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>河南豪派服饰 - 专业医护服饰制造商</title>
+    <style>
+/* ======================================== CSS变量 ======================================== */
+:root {
+    --primary-color: #1e5f8a;
+    --primary-dark: #154a6d;
+    --primary-light: #2b7bb9;
+    --accent-color: #00b4d8;
+    --text-dark: #2c3e50;
+    --text-light: #7f8c8d;
+    --bg-light: #f8f9fa;
+    --bg-white: #ffffff;
+    --border-color: #e0e0e0;
+    --success-color: #27ae60;
+    --shadow: 0 2px 10px rgba(0,0,0,0.1);
+    --shadow-hover: 0 5px 20px rgba(0,0,0,0.15);
+    --transition: all 0.3s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background: var(--bg-white);
+    overflow-x: hidden;
+}
+
+body.lang-ar { direction: rtl; text-align: right; }
+body.lang-ar .nav-links,
+body.lang-ar .about-content,
+body.lang-ar .contact-content,
+body.lang-ar .footer-content { flex-direction: row-reverse; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* ======================================== 导航栏 ======================================== */
+.navbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    transition: var(--transition);
+}
+.navbar.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.15); }
+.nav-container {
+    max-width: 1200px; margin: 0 auto; padding: 0 20px;
+    display: flex; justify-content: space-between; align-items: center; height: 70px;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; }
+.logo-placeholder {
+    width: 45px; height: 45px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 1rem;
+}
+.logo-text { font-size: 1.3rem; font-weight: 700; color: var(--primary-color); }
+.nav-links { display: flex; gap: 30px; align-items: center; }
+.nav-link { text-decoration: none; color: var(--text-dark); font-weight: 500; transition: var(--transition); position: relative; }
+.nav-link:hover { color: var(--primary-color); }
+.nav-link::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--primary-color); transition: var(--transition); }
+.nav-link:hover::after { width: 100%; }
+
+.language-switcher { display: flex; gap: 5px; }
+.lang-btn {
+    padding: 6px 12px; border: 1px solid var(--border-color);
+    background: white; color: var(--text-dark); cursor: pointer;
+    border-radius: 4px; font-size: 0.85rem; transition: var(--transition);
+}
+.lang-btn.active { background: var(--primary-color); color: white; border-color: var(--primary-color); }
+.lang-btn:hover { background: var(--primary-light); color: white; }
+
+.mobile-menu-btn { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 5px; }
+.mobile-menu-btn span { width: 25px; height: 3px; background: var(--text-dark); transition: var(--transition); }
+
+/* ======================================== 首屏Hero ======================================== */
+.hero-section {
+    height: 100vh; min-height: 600px;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 50%, var(--accent-color) 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+}
+.hero-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.3); }
+.hero-content { position: relative; z-index: 1; text-align: center; color: white; padding: 0 20px; max-width: 900px; }
+.hero-title { font-size: 3.5rem; font-weight: 700; margin-bottom: 20px; line-height: 1.2; }
+.hero-title span { display: block; }
+.hero-subtitle { font-size: 1.3rem; margin-bottom: 40px; opacity: 0.95; line-height: 1.6; }
+.hero-subtitle span { display: block; }
+.hero-stats { display: flex; justify-content: center; gap: 60px; margin-bottom: 50px; }
+.stat-item { text-align: center; }
+.stat-number { display: block; font-size: 3rem; font-weight: 700; margin-bottom: 5px; }
+.stat-label { font-size: 1rem; opacity: 0.9; }
+.cta-button {
+    display: inline-block; padding: 15px 50px; background: white; color: var(--primary-color);
+    text-decoration: none; border-radius: 50px; font-size: 1.2rem; font-weight: 600;
+    transition: var(--transition); box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+.cta-button:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+
+/* ======================================== 通用板块 ======================================== */
+.section { padding: 100px 0; }
+.section-title { text-align: center; font-size: 2.5rem; color: var(--primary-color); margin-bottom: 20px; }
+.section-subtitle { text-align: center; font-size: 1.2rem; color: var(--text-light); margin-bottom: 60px; }
+
+/* ======================================== 关于我们 ======================================== */
+.about-section { background: var(--bg-light); }
+.about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.about-text p { font-size: 1.1rem; line-height: 1.8; margin-bottom: 40px; color: var(--text-dark); }
+.about-features { display: grid; gap: 30px; }
+.feature-item { display: flex; gap: 20px; align-items: flex-start; }
+.feature-icon { font-size: 2.5rem; flex-shrink: 0; }
+.feature-item h3 { font-size: 1.3rem; color: var(--primary-color); margin-bottom: 5px; }
+.feature-item p { color: var(--text-light); margin: 0; }
+.about-image { border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
+.factory-placeholder {
+    width: 100%; height: 350px;
+    background: linear-gradient(135deg, #d4e6f1, #a9cce3);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--primary-color); gap: 10px;
+}
+.factory-placeholder .icon { font-size: 3rem; }
+.factory-placeholder .text { font-size: 1.1rem; font-weight: 500; }
+
+/* ======================================== 产品展示 ======================================== */
+.products-section { background: var(--bg-white); }
+.product-categories { display: flex; justify-content: center; gap: 15px; margin-bottom: 50px; flex-wrap: wrap; }
+.category-btn {
+    padding: 10px 25px; border: 2px solid var(--primary-color); background: transparent;
+    color: var(--primary-color); cursor: pointer; border-radius: 25px;
+    font-size: 1rem; font-weight: 500; transition: var(--transition);
+}
+.category-btn.active, .category-btn:hover { background: var(--primary-color); color: white; }
+.products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+.product-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); }
+.product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+.product-image { width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; }
+.product-info { padding: 20px; }
+.product-name { font-size: 1.3rem; font-weight: 600; color: var(--text-dark); margin-bottom: 10px; }
+.product-description { color: var(--text-light); font-size: 0.95rem; line-height: 1.5; margin-bottom: 15px; }
+.product-features { display: flex; flex-wrap: wrap; gap: 8px; }
+.product-feature { padding: 5px 12px; background: var(--bg-light); border-radius: 15px; font-size: 0.85rem; color: var(--primary-color); }
+
+/* ======================================== 为什么选择 ======================================== */
+.why-us-section { background: var(--bg-light); }
+.advantages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 80px; }
+.advantage-card { background: white; padding: 40px 30px; border-radius: 10px; text-align: center; box-shadow: var(--shadow); transition: var(--transition); }
+.advantage-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+.advantage-icon { font-size: 3rem; margin-bottom: 20px; }
+.advantage-card h3 { font-size: 1.4rem; color: var(--primary-color); margin-bottom: 15px; }
+.advantage-card p { color: var(--text-light); line-height: 1.6; }
+.certifications { text-align: center; }
+.cert-title { font-size: 2rem; color: var(--primary-color); margin-bottom: 40px; }
+.cert-logos { display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; }
+.cert-item { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+.cert-placeholder {
+    width: 120px; height: 120px; background: white; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow); font-weight: 700; font-size: 1.5rem; color: var(--primary-color);
+}
+.cert-item span { font-size: 1.2rem; font-weight: 600; color: var(--primary-color); }
+
+/* ======================================== 联系我们 ======================================== */
+.contact-section { background: var(--bg-white); }
+.contact-content { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; margin-top: 50px; }
+.contact-info { display: flex; flex-direction: column; gap: 30px; }
+.contact-item { display: flex; gap: 20px; align-items: flex-start; }
+.contact-icon { font-size: 2rem; flex-shrink: 0; }
+.contact-item h4 { font-size: 1.2rem; color: var(--primary-color); margin-bottom: 5px; }
+.contact-item p { color: var(--text-light); margin-bottom: 10px; }
+.whatsapp-btn {
+    display: inline-block; padding: 8px 20px; background: #25d366; color: white;
+    text-decoration: none; border-radius: 5px; font-weight: 500; transition: var(--transition);
+}
+.whatsapp-btn:hover { background: #128c7e; }
+.wechat-qr { width: 120px; height: 120px; border: 1px solid var(--border-color); border-radius: 5px; background: var(--bg-light); }
+
+.inquiry-form-container { background: var(--bg-light); padding: 40px; border-radius: 10px; box-shadow: var(--shadow); }
+.inquiry-form-container h3 { font-size: 1.8rem; color: var(--primary-color); margin-bottom: 30px; text-align: center; }
+.inquiry-form { display: flex; flex-direction: column; gap: 20px; }
+.form-group { display: flex; flex-direction: column; }
+.form-group label { font-weight: 500; margin-bottom: 8px; color: var(--text-dark); }
+.form-group input, .form-group select, .form-group textarea {
+    padding: 12px 15px; border: 1px solid var(--border-color); border-radius: 5px;
+    font-size: 1rem; font-family: inherit; transition: var(--transition);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(30,95,138,0.1);
+}
+.submit-btn {
+    padding: 15px 40px; background: var(--primary-color); color: white; border: none;
+    border-radius: 5px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: var(--transition);
+}
+.submit-btn:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+.form-success { text-align: center; padding: 40px 20px; }
+.form-success .success-icon { font-size: 4rem; margin-bottom: 20px; }
+.form-success h3 { font-size: 2rem; color: var(--success-color); margin-bottom: 15px; }
+.form-success p { color: var(--text-light); margin-bottom: 30px; line-height: 1.6; }
+
+/* ======================================== 页脚 ======================================== */
+.footer { background: var(--primary-dark); color: white; padding: 60px 0 20px; }
+.footer-content { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 40px; }
+.footer-section h4 { font-size: 1.3rem; margin-bottom: 20px; }
+.footer-section p { margin-bottom: 10px; opacity: 0.9; }
+.footer-section a { display: block; color: white; text-decoration: none; margin-bottom: 10px; opacity: 0.9; transition: var(--transition); }
+.footer-section a:hover { opacity: 1; }
+.footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); opacity: 0.7; }
+
+/* ======================================== 响应式 ======================================== */
+@media (max-width: 968px) {
+    .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; background: white; flex-direction: column; padding: 20px; box-shadow: var(--shadow); }
+    .nav-links.active { display: flex; }
+    .mobile-menu-btn { display: flex; }
+    .hero-title { font-size: 2.5rem; }
+    .hero-subtitle { font-size: 1.1rem; }
+    .hero-stats { flex-direction: column; gap: 30px; }
+    .about-content, .contact-content, .footer-content { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    .hero-title { font-size: 2rem; }
+    .section { padding: 60px 0; }
+    .section-title { font-size: 2rem; }
+    .products-grid { grid-template-columns: 1fr; }
+    .advantages-grid { grid-template-columns: 1fr; }
+    .inquiry-form-container { padding: 30px 20px; }
+}
+
+/* ======================================== 动画 ======================================== */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in-up { animation: fadeInUp 0.6s ease; }
+
+/* 产品卡片颜色 */
+.p-color-1 { background: linear-gradient(135deg, #d4e6f1, #aed6f1); }
+.p-color-2 { background: linear-gradient(135deg, #d5f5e3, #abebc6); }
+.p-color-3 { background: linear-gradient(135deg, #fdebd0, #fad7a0); }
+.p-color-4 { background: linear-gradient(135deg, #f5eef8, #d7bde2); }
+.p-color-5 { background: linear-gradient(135deg, #f9ebea, #f5b7b1); }
+.p-color-6 { background: linear-gradient(135deg, #eafaf1, #d5成语e8); }
+.p-color-7 { background: linear-gradient(135deg, #fef9e7, #f9e79f); }
+.p-color-8 { background: linear-gradient(135deg, #e8f8f5, #a2d9ce); }
+    </style>
+</head>
+<body>
+
+<!-- ======================================== 导航栏 ======================================== -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <div class="logo-placeholder">HP</div>
+            <span class="logo-text">豪派服饰 HAOPAI</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#home" class="nav-link" data-zh="首页" data-en="Home" data-ru="Главная">首页</a>
+            <a href="#about" class="nav-link" data-zh="关于我们" data-en="About Us" data-ru="О нас">关于我们</a>
+            <a href="#products" class="nav-link" data-zh="产品展示" data-en="Products" data-ru="Продукция">产品展示</a>
+            <a href="#why-us" class="nav-link" data-zh="为什么选择我们" data-en="Why Choose Us" data-ru="Почему мы">为什么选择我们</a>
+            <a href="#contact" class="nav-link" data-zh="联系我们" data-en="Contact" data-ru="Контакты">联系我们</a>
+        </div>
+        <div class="language-switcher">
+            <button class="lang-btn active" data-lang="zh">中文</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="ar">عربي</button>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ======================================== 首屏 ======================================== -->
+<section id="home" class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">
+            <span class="hero-text-zh">专业医护服饰制造商</span>
+            <span class="hero-text-en" style="display:none">Professional Medical Uniform Manufacturer</span>
+            <span class="hero-text-ru" style="display:none">Профессиональный производитель медицинской одежды</span>
+            <span class="hero-text-ar" style="display:none">مُصنّع ملابس طبية محترف</span>
+        </h1>
+        <div class="hero-subtitle">
+            <span class="hero-sub-zh">河南豪派服饰 - 品质铸就信任，专业成就未来</span>
+            <span class="hero-sub-en" style="display:none">Henan Haopai Clothing - Quality builds trust, professionalism builds the future</span>
+            <span class="hero-sub-ru" style="display:none">Хэнань Хаопай - Качество создает доверие, профессионализм создает будущее</span>
+            <span class="hero-sub-ar" style="display:none">هينان هاوباي - الجودة تبني الثقة والاحترافية تبني المستقبل</span>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-number">15+</span>
+                <span class="stat-label" data-zh="年制造经验" data-en="Years Experience" data-ru="Лет опыта" data-ar="سنوات الخبرة">年制造经验</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">500K+</span>
+                <span class="stat-label" data-zh="年产能(件)" data-en="Annual Capacity" data-ru="Годовая мощность" data-ar="الطاقة الإنتاجية السنوية">年产能(件)</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">50+</span>
+                <span class="stat-label" data-zh="出口国家" data-en="Export Countries" data-ru="Стран экспорта" data-ar="دولة مصدرة">出口国家</span>
+            </div>
+        </div>
+        <a href="#contact" class="cta-button" data-zh="立即询价" data-en="Get Quote Now" data-ru="Получить предложение" data-ar="احصل على عرض سعر">立即询价</a>
+    </div>
+</section>
+
+<!-- ======================================== 关于我们 ======================================== -->
+<section id="about" class="section about-section">
+    <div class="container">
+        <h2 class="section-title" data-zh="关于豪派服饰" data-en="About Haopai Clothing" data-ru="О компании Хаопай" data-ar="عن هاوباي للملابس">关于豪派服饰</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p data-zh="河南豪派服饰有限公司位于中国医护服饰之都——河南项城，这里生产全国60-70%的医护服装。我们专注于医护服饰的研发、生产和销售，产品远销俄罗斯、中东、东南亚等50多个国家和地区。"
+                   data-en="Henan Haopai Clothing Co., Ltd. is located in Xiangcheng, Henan - the capital of medical uniforms in China, where 60-70% of the country's medical clothing is produced. We specialize in R&D, production and sales of medical uniforms, exporting to over 50 countries including Russia, Middle East, and Southeast Asia."
+                   data-ru="Компания Хэнань Хаопай находится в Сянчэне, Хэнань - столице медицинской одежды Китая, где производится 60-70% медицинской одежды страны. Мы специализируемся на R&D, производстве и продаже медицинской одежды, экспортируя в более чем 50 стран."
+                   data-ar="شركة خنان هاوباي للملابس تقع في شيانغتشنغ، خنان - عاصمة الملابس الطبية في الصين، حيث يتم إنتاج 60-70% من ملابس medical البلد. نتخصص في البحث والتطوير والإنتاج والمبيعات من الملابس الطبية، ونصدر إلى أكثر من 50 دولة تشمل روسيا والشرق الأوسط وجنوب شرق آسيا.">
+                </p>
+                <div class="about-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">🏭</div>
+                        <div>
+                            <h3 data-zh="现代化工厂" data-en="Modern Factory" data-ru="Современный завод" data-ar="مصنع حديث">现代化工厂</h3>
+                            <p data-zh="占地20000平方米，配备先进生产设备" data-en="20,000㎡ facility with advanced equipment" data-ru="Завод 20,000㎡ с современным оборудованием" data-ar="مساحة 20,000㎡ مع معدات إنتاج متقدمة">占地20000平方米，配备先进生产设备</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">✅</div>
+                        <div>
+                            <h3 data-zh="国际认证" data-en="International Certifications" data-ru="Международные сертификаты" data-ar="شهادات دولية">国际认证</h3>
+                            <p data-zh="通过CE、ISO、SGS等国际质量认证" data-en="Certified by CE, ISO, SGS" data-ru="Сертифицировано CE, ISO, SGS" data-ar="معتمد من CE وISO وSGS">通过CE、ISO、SGS等国际质量认证</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">👥</div>
+                        <div>
+                            <h3 data-zh="专业团队" data-en="Professional Team" data-ru="Профессиональная команда" data-ar="فريق محترف">专业团队</h3>
+                            <p data-zh="500+技术工人，严格质量控制体系" data-en="500+ skilled workers with strict QC" data-ru="500+ квалифицированных рабочих" data-ar="أكثر من 500 عامل ماهر مع نظام صارم لمراقبة الجودة">500+技术工人，严格质量控制体系</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <div class="factory-placeholder">
+                    <div class="icon">🏭</div>
+                    <div class="text" data-zh="工厂图片" data-en="Factory Image" data-ru="Фото завода" data-ar="صورة المصنع">工厂图片</div>
+                    <div class="text" style="font-size:0.85rem;opacity:0.7" data-zh="（替换为真实工厂照片）" data-en="(Replace with real photo)" data-ru="(Заменить фото)" data-ar="(استبدل بالصورة الحقيقية)">（替换为真实工厂照片）</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======================================== 产品展示 ======================================== -->
+<section id="products" class="section products-section">
+    <div class="container">
+        <h2 class="section-title" data-zh="产品展示" data-en="Our Products" data-ru="Наша продукция" data-ar="منتجاتنا">产品展示</h2>
+        <p class="section-subtitle" data-zh="专业医护服饰，满足各类医疗机构需求" data-en="Professional medical uniforms for all healthcare facilities" data-ru="Профессиональная медодежда для всех учреждений" data-ar="ملابس طبية احترافية لجميع المنشآت الصحية">专业医护服饰，满足各类医疗机构需求</p>
+        <div class="product-categories">
+            <button class="category-btn active" data-category="all" data-zh="全部" data-en="All" data-ru="Все" data-ar="الكل">全部</button>
+            <button class="category-btn" data-category="lab-coat" data-zh="医生白大褂" data-en="Doctor Lab Coats" data-ru="Халаты врачей" data-ar="معاطف أطباء">医生白大褂</button>
+            <button class="category-btn" data-category="nurse-scrubs" data-zh="护士服" data-en="Nurse Scrubs" data-ru="Медицинские костюмы" data-ar="أزياء التمريض">护士服</button>
+            <button class="category-btn" data-category="surgical" data-zh="手术服" data-en="Surgical Gowns" data-ru="Хирургические костюмы" data-ar="العباءات الجراحية">手术服</button>
+            <button class="category-btn" data-category="patient-gown" data-zh="病员服" data-en="Patient Gowns" data-ru="Одежда пациентов" data-ar="ملابس المرضى">病员服</button>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+</section>
+
+<!-- ======================================== 为什么选择豪派 ======================================== -->
+<section id="why-us" class="section why-us-section">
+    <div class="container">
+        <h2 class="section-title" data-zh="为什么选择豪派" data-en="Why Choose Haopai" data-ru="Почему выбирают Хаопай" data-ar="لماذا تختار هاوباي">为什么选择豪派</h2>
+        <div class="advantages-grid">
+            <div class="advantage-card">
+                <div class="advantage-icon">🏆</div>
+                <h3 data-zh="品质保证" data-en="Quality Assurance" data-ru="Гарантия качества" data-ar="ضمان الجودة">品质保证</h3>
+                <p data-zh="严格执行ISO9001质量管理体系，每道工序层层把关" data-en="Strict ISO9001 quality management, every process controlled" data-ru="Строгая система ISO9001, каждый процесс под контролем" data-ar="نظام صارم لإدارة جودة ISO9001، كل عملية تحت السيطرة">严格执行ISO9001质量管理体系，每道工序层层把关</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">💰</div>
+                <h3 data-zh="工厂直供" data-en="Factory Direct" data-ru="Прямые поставки" data-ar="الشراء مباشرة من المصنع">工厂直供</h3>
+                <p data-zh="无中间商，价格优势明显，支持小批量定制" data-en="No middlemen, competitive prices, small batch OK" data-ru="Без посредников, конкурентные цены, поддержка малых партий" data-ar="بدون وسطاء، أسعار تنافسية، دعم الطلبيات الصغيرة">无中间商，价格优势明显，支持小批量定制</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">🚀</div>
+                <h3 data-zh="快速交付" data-en="Fast Delivery" data-ru="Быстрая доставка" data-ar="توصيل سريع">快速交付</h3>
+                <p data-zh="常规订单15天内发货，紧急订单可加急处理" data-en="Regular orders ship within 15 days, urgent orders expedited" data-ru="Обычные заказы 15 дней, срочные - ускоренно" data-ar="الطلبيات العادية تُشحن خلال 15 يومًا، والطلبيات العاجلة يمكن تعجيلها">常规订单15天内发货，紧急订单可加急处理</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">🌍</div>
+                <h3 data-zh="全球服务" data-en="Global Service" data-ru="Глобальный сервис" data-ar="خدمة عالمية">全球服务</h3>
+                <p data-zh="产品出口50+国家，熟悉国际标准和海关流程" data-en="Export to 50+ countries, familiar with customs procedures" data-ru="Экспорт в 50+ стран, знаем таможенные процедуры" data-ar="التصدير لأكثر من 50 دولة، على دراية بالإجراءات الجمركية">产品出口50+国家，熟悉国际标准和海关流程</p>
+            </div>
+        </div>
+        <div class="certifications">
+            <h3 class="cert-title" data-zh="资质认证" data-en="Certifications" data-ru="Сертификаты" data-ar="الشهادات">资质认证</h3>
+            <div class="cert-logos">
+                <div class="cert-item">
+                    <div class="cert-placeholder">CE</div>
+                    <span>欧盟认证</span>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-placeholder">ISO<br><span style="font-size:0.8rem">9001</span></div>
+                    <span>质量管理体系</span>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-placeholder">SGS</div>
+                    <span>SGS认证</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======================================== 联系我们 ======================================== -->
+<section id="contact" class="section contact-section">
+    <div class="container">
+        <h2 class="section-title" data-zh="联系我们" data-en="Contact Us" data-ru="Связаться с нами" data-ar="اتصل بنا">联系我们</h2>
+        <p class="section-subtitle" data-zh="获取报价、样品或咨询，我们将在24小时内回复" data-en="Get quotes, samples or consultations - we reply within 24 hours" data-ru="Ответим в течение 24 часов" data-ar="احصل على عروض أسعار وعينات واستشارات - نرد خلال 24 ساعة">获取报价、样品或咨询，我们将在24小时内回复</p>
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <h4 data-zh="地址" data-en="Address" data-ru="Адрес" data-ar="العنوان">地址</h4>
+                        <p data-zh="河南省项城市产业集聚区豪派服饰" data-en="Haopai Clothing, Industrial Cluster, Xiangcheng, Henan, China" data-ru="Хаопай, Промышленный кластер, г. Сянчэн, пров. Хэнань" data-ar="هاوباي للملابس، المنطقة الصناعية، مدينة شيانغتشنغ، مقاطعة خنان، الصين">河南省项城市产业集聚区豪派服饰</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div>
+                        <h4 data-zh="电话" data-en="Phone" data-ru="Телефон">电话</h4>
+                        <p>+86-166-3906-7257</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div>
+                        <h4 data-zh="邮箱" data-en="Email" data-ru="Email">邮箱</h4>
+                        <p>16639067257@163.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">💬</div>
+                    <div>
+                        <h4>WhatsApp</h4>
+                        <p>+86-166-3906-7257</p>
+                        <a href="https://wa.me/8616639067257" target="_blank" class="whatsapp-btn" data-zh="点击联系" data-en="Chat on WhatsApp" data-ru="Написать в WhatsApp" data-ar="تواصل عبر واتساب">点击联系</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div>
+                        <h4 data-zh="微信" data-en="WeChat" data-ru="WeChat">微信</h4>
+                        <p data-zh="扫码添加微信好友" data-en="Scan QR code to add WeChat" data-ru="Отсканируйте QR-код для WeChat">扫码添加微信好友</p>
+                        <div style="margin-top:10px;max-width:150px;">
+                            <img src="wechat-qr.png" alt="WeChat QR" style="width:100%;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="inquiry-form-container">
+                <h3 data-zh="在线询价" data-en="Online Inquiry" data-ru="Онлайн-запрос" data-ar="طلب عرض سعر">在线询价</h3>
+                <form id="inquiryForm" class="inquiry-form">
+                    <div class="form-group">
+                        <label for="name" data-zh="姓名 *" data-en="Name *" data-ru="Имя *" data-ar="الاسم *">姓名 *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company" data-zh="公司名称" data-en="Company Name" data-ru="Название компании" data-ar="اسم الشركة">公司名称</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" data-zh="电话 *" data-en="Phone *" data-ru="Телефон *" data-ar="الهاتف *">电话 *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" data-zh="邮箱 *" data-en="Email *" data-ru="Email *" data-ar="البريد الإلكتروني *">邮箱 *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product" data-zh="感兴趣的产品" data-en="Product of Interest" data-ru="Интересующий продукт" data-ar="المنتج المطلوب">感兴趣的产品</label>
+                        <select id="product" name="product">
+                            <option value="" data-zh="请选择" data-en="Please select" data-ru="Пожалуйста, выберите" data-ar="الرجاء الاختيار">请选择</option>
+                            <option value="lab-coat" data-zh="医生白大褂" data-en="Doctor Lab Coats" data-ru="Халаты врачей" data-ar="معاطف أطباء">医生白大褂</option>
+                            <option value="nurse-scrubs" data-zh="护士服" data-en="Nurse Scrubs" data-ru="Медицинские костюмы" data-ar="أزياء التمريض">护士服</option>
+                            <option value="surgical" data-zh="手术服" data-en="Surgical Gowns" data-ru="Хирургические костюмы" data-ar="العباءات الجراحية">手术服</option>
+                            <option value="patient-gown" data-zh="病员服" data-en="Patient Gowns" data-ru="Одежда пациентов" data-ar="ملابس المرضى">病员服</option>
+                            <option value="other" data-zh="其他" data-en="Other" data-ru="Другое" data-ar="أخرى">其他</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity" data-zh="预计采购数量" data-en="Estimated Quantity" data-ru="Предполагаемое количество" data-ar="الكمية المقدرة">预计采购数量</label>
+                        <input type="text" id="quantity" name="quantity" placeholder="e.g. 500 pcs">
+                    </div>
+                    <div class="form-group">
+                        <label for="message" data-zh="详细需求" data-en="Detailed Requirements" data-ru="Подробные требования" data-ar="التفاصيل">详细需求</label>
+                        <textarea id="message" name="message" rows="4" data-zh="请描述您的具体需求，如尺码、颜色、定制要求等" data-en="Please describe your specific requirements..." data-ru="Опишите ваши требования..." data-ar="يرجى وصف متطلباتك المحددة مثل المقاسات والألوان...">请描述您的具体需求，如尺码、颜色、定制要求等</textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" data-zh="提交询价" data-en="Submit Inquiry" data-ru="Отправить запрос" data-ar="إرسال الطلب">提交询价</button>
+                </form>
+                <div id="formSuccess" class="form-success" style="display:none;">
+                    <div class="success-icon">✅</div>
+                    <h3 data-zh="感谢您的询价！" data-en="Thank you for your inquiry!" data-ru="Спасибо за ваш запрос!" data-ar="شكرًا لطلبك!">感谢您的询价！</h3>
+                    <p data-zh="我们将在24小时内回复您。如需紧急联系，请直接拨打WhatsApp。"
+                       data-en="We will reply within 24 hours. For urgent contact, please call WhatsApp directly."
+                       data-ru="Мы ответим в течение 24 часов."
+                       data-ar="سنرد خلال 24 ساعة. للاتصال العاجل، يرجى التواصل عبر واتساب مباشرة.">我们将在24小时内回复您。如需紧急联系，请直接拨打WhatsApp。</p>
+                    <a href="#" class="whatsapp-btn" data-zh="WhatsApp紧急联系" data-en="WhatsApp Urgent Contact" data-ru="Срочная связь WhatsApp" data-ar="اتصال عاجل عبر واتساب">WhatsApp紧急联系</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======================================== 页脚 ======================================== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>豪派服饰 HAOPAI</h4>
+                <p data-zh="专业医护服饰制造商" data-en="Professional Medical Uniform Manufacturer" data-ru="Профессиональный производитель" data-ar="مُصنِّع ملابس طبية محترف">专业医护服饰制造商</p>
+                <p>© 2024 Henan Haopai Clothing Co., Ltd.</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-zh="快速链接" data-en="Quick Links" data-ru="Быстрые ссылки" data-ar="روابط سريعة">快速链接</h4>
+                <a href="#home" data-zh="首页" data-en="Home" data-ru="Главная" data-ar="الرئيسية">首页</a>
+                <a href="#about" data-zh="关于我们" data-en="About Us" data-ru="О нас" data-ar="من نحن">关于我们</a>
+                <a href="#products" data-zh="产品展示" data-en="Products" data-ru="Продукция" data-ar="المنتجات">产品展示</a>
+                <a href="#contact" data-zh="联系我们" data-en="Contact" data-ru="Контакты" data-ar="اتصل بنا">联系我们</a>
+            </div>
+            <div class="footer-section">
+                <h4 data-zh="联系方式" data-en="Contact Info" data-ru="Контактная информация" data-ar="معلومات الاتصال">联系方式</h4>
+                <p>📧 info@haopai-clothing.com</p>
+                <p>📞 +86-XXX-XXXX-XXXX</p>
+                <p>📍 河南省项城市产业集聚区</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>豫ICP备XXXXXXXX号</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ======================================== 主脚本 ======================================== -->
+<script>
+// ======================================== 产品数据（内嵌，无需外部文件） ========================================
+const PRODUCTS = [
+    { id:1, category:"lab-coat", name:{zh:"经典医生白大褂",en:"Classic Doctor Lab Coat",ru:"Классический халат врача",ar:"معطف طبيب كلاسيكي"}, description:{zh:"采用优质棉涤混纺面料，透气舒适，易清洗。经典设计，多口袋实用功能，适合各级医疗机构使用。",en:"High-quality cotton-polyester blend, breathable and comfortable. Classic multi-pocket design.",ru:"Высококачественная хлопчатобумажная смесь, дышащая и комфортная.",ar:"قماش قطن-بوليستر عالي الجودة، مسامي ومريح. تصميم كلاسيكي مع جيوب متعددة."}, features:["棉涤混纺","多口袋设计","易清洗","耐磨耐穿","Cotton-Polyester","Multi-pocket","Easy Care"], color:"p-color-1", icon:"🥼" },
+    { id:2, category:"lab-coat", name:{zh:"高端定制白大褂",en:"Premium Custom Lab Coat",ru:"Премиальный индивидуальный халат",ar:"معطف مخصص فاخر"}, description:{zh:"高端系列，可选面料和颜色定制。精致做工，彰显专业形象，适合私立医院和高端诊所。",en:"Premium series with fabric and color customization. Exquisite craftsmanship for professional image.",ru:"Премиум-серия с индивидуальной настройкой ткани и цвета.",ar:"سلسلة فاخرة مع إمكانية التخصيص. حرفة دقيقة تعكس الصورة الاحترافية."}, features:["可定制","高端面料","精致做工","专业形象","Customizable","Premium Fabric","Exquisite Craft"], color:"p-color-1", icon:"👔" },
+    { id:3, category:"nurse-scrubs", name:{zh:"时尚护士服套装",en:"Fashion Nurse Scrubs Set",ru:"Модный медицинский костюм",ar:"أزياء تمريض عصرية"}, description:{zh:"现代设计理念，舒适面料，多种颜色可选。V领上衣搭配松紧腰裤，活动自如。",en:"Modern design, comfortable fabric, multiple colors. V-neck top with elastic waist pants.",ru:"Современный дизайн, комфортная ткань, различные цвета.",ar:"تصميم عصري، قماش مريح، ألوان متعددة. قميص بفتحة الرقبة على شكل V مع بنطلون مرن."}, features:["舒适面料","多色可选","抗皱","易护理","Comfortable","Multiple Colors","Wrinkle-resistant"], color:"p-color-2", icon:"👗" },
+    { id:4, category:"nurse-scrubs", name:{zh:"抗菌护士服",en:"Antibacterial Nurse Uniform",ru:"Антибактериальный медицинский костюм",ar:"أزياء تمريض مضادة للبكتيريا"}, description:{zh:"采用抗菌面料，有效抑制细菌滋生。适合传染病科、ICU等高风险区域使用。",en:"Antibacterial fabric to inhibit bacterial growth. Suitable for ICU and high-risk areas.",ru:"Антибактериальная ткань, подавляющая рост бактерий.",ar:"قماش مضاد للبكتيريا يمنع نمو الجراثيم. مناسب للعناية المركزة وغيرها."}, features:["抗菌面料","高防护","舒适透气","Antibacterial","High Protection","Breathable"], color:"p-color-4", icon:"🛡️" },
+    { id:5, category:"surgical", name:{zh:"无菌手术服",en:"Sterile Surgical Gown",ru:"Стерильный хирургический халат",ar:"عباءة جراحية معقمة"}, description:{zh:"符合ISO 13485和CE认证标准，高强度防护，舒适透气。适用于各类外科手术。",en:"Meets ISO 13485 and CE standards. High-strength protection, breathable.",ru:"Соответствует ISO 13485 и CE. Высокая защита, дышащий.",ar:"تلبية معايير ISO 13485 وCE. حماية عالية، مسامي ومريح."}, features:["无菌","高防护","透气","符合标准","Sterile","High Protection","CE Certified"], color:"p-color-5", icon:"🏥" },
+    { id:6, category:"surgical", name:{zh:"可重复使用手术服",en:"Reusable Surgical Gown",ru:"Многоразовый хирургический халат",ar:"عباءة جراحية قابلة لإعادة الاستخدام"}, description:{zh:"高品质可重复使用手术服，耐高温洗涤，保持良好防护性能。经济环保。",en:"Reusable gown, withstands high-temp washing while maintaining protection.",ru:"Многоразовый халат, выдерживает высокую температуру.",ar:"عباءة عالية الجودة قابلة لإعادة الاستخدام، تتحمل الغسل بدرجة حرارة عالية مع الحفاظ على الحماية."}, features:["可重复使用","耐高温","环保","经济","Reusable","High-temp","Eco-friendly"], color:"p-color-6", icon:"♻️" },
+    { id:7, category:"patient-gown", name:{zh:"舒适病员服",en:"Comfortable Patient Gown",ru:"Комфортная одежда пациента",ar:"ملابس مريحة للمرضى"}, description:{zh:"柔软亲肤面料，宽松设计，方便医疗检查。多种款式可选，提升住院体验。",en:"Soft skin-friendly fabric, loose design for easy medical examination.",ru:"Мягкая ткань, свободный дизайн для удобного осмотра.",ar:"قماش ناعم لطيف على البشرة، تصميم فضفاض يسهل الفحص الطبي."}, features:["柔软面料","宽松设计","方便检查","Soft Fabric","Loose Design","Easy Exam"], color:"p-color-7", icon:"🩺" },
+    { id:8, category:"patient-gown", name:{zh:"手术病员服",en:"Surgical Patient Gown",ru:"Хирургическая одежда пациента",ar:"ملابس المريض الجراحية"}, description:{zh:"专为术前、术中、术后设计，方便穿脱，保护隐私。采用医用级面料。",en:"Designed for pre-, intra-, post-operative use. Easy on/off, privacy protection.",ru:"Для использования до, во время и после операции.",ar:"مخصصة للاستخدام قبل وأثناء وبعد العملية. سهلة الارتداء والخلع، تحمي الخصوصية."}, features:["方便穿脱","保护隐私","医用级","Easy On/Off","Privacy","Medical Grade"], color:"p-color-8", icon:"💊" }
+];
+
+// ======================================== 语言系统 ========================================
+let currentLang = 'zh';
+
+function initLanguage() {
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchLanguage(btn.dataset.lang));
+    });
+    switchLanguage('zh');
+}
+
+function switchLanguage(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.body.classList.toggle('lang-ar', lang === 'ar');
+
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+
+    document.querySelectorAll('[data-zh]').forEach(el => {
+        const text = el.getAttribute('data-' + lang) || el.getAttribute('data-zh');
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = text;
+        else el.textContent = text;
+    });
+
+    document.querySelectorAll('.hero-title > span').forEach(s => s.style.display = 'none');
+    document.querySelectorAll('.hero-subtitle > span').forEach(s => s.style.display = 'none');
+    if (lang === 'zh') { document.querySelector('.hero-text-zh').style.display = 'block'; document.querySelector('.hero-sub-zh').style.display = 'block'; }
+    else if (lang === 'en') { document.querySelector('.hero-text-en').style.display = 'block'; document.querySelector('.hero-sub-en').style.display = 'block'; }
+    else if (lang === 'ru') { document.querySelector('.hero-text-ru').style.display = 'block'; document.querySelector('.hero-sub-ru').style.display = 'block'; }
+    else if (lang === 'ar') { document.querySelector('.hero-text-ar').style.display = 'block'; document.querySelector('.hero-sub-ar').style.display = 'block'; }
+
+    renderProducts(document.querySelector('.category-btn.active')?.dataset.category || 'all');
+}
+
+// ======================================== 产品渲染 ========================================
+function renderProducts(category) {
+    const grid = document.getElementById('productsGrid');
+    const filtered = category === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === category);
+    grid.innerHTML = filtered.map(p => `
+        <div class="product-card fade-in-up">
+            <div class="product-image ${p.color}">
+                <div style="text-align:center;padding:20px;">
+                    <div style="font-size:3rem;margin-bottom:10px;">${p.icon}</div>
+                    <div style="font-weight:600;color:var(--text-dark);font-size:1rem;">${p.name[currentLang] || p.name.zh}</div>
+                </div>
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">${p.name[currentLang] || p.name.zh}</h3>
+                <p class="product-description">${p.description[currentLang] || p.description.zh}</p>
+                <div class="product-features">
+                    ${p.features.slice(0,3).map(f => `<span class="product-feature">${f}</span>`).join('')}
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ======================================== 分类筛选 ========================================
+function initCategoryFilter() {
+    document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderProducts(btn.dataset.category);
+        });
+    });
+}
+
+// ======================================== 表单处理 ========================================
+function initForm() {
+    const form = document.getElementById('inquiryForm');
+    if (!form) return;
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const data = { ts: new Date().toISOString(), name: fd.get('name'), company: fd.get('company'), phone: fd.get('phone'), email: fd.get('email'), product: fd.get('product'), qty: fd.get('quantity'), msg: fd.get('message'), lang: currentLang };
+        const csv = 'Timestamp,Name,Company,Phone,Email,Product,Qty,Message,Lang\n' + Object.values(data).map(v => `"${v||''}"`).join(',');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+        a.download = `inquiry_${Date.now()}.csv`; a.click();
+        form.style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+        setTimeout(() => { form.style.display = 'flex'; document.getElementById('formSuccess').style.display = 'none'; form.reset(); }, 5000);
+    });
+}
+
+// ======================================== 导航 ========================================
+function initNav() {
+    const btn = document.getElementById('mobileMenuBtn');
+    const links = document.getElementById('navLinks');
+    if (btn && links) btn.addEventListener('click', () => links.classList.toggle('active'));
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+}
+
+// ======================================== 初始化 ========================================
+document.addEventListener('DOMContentLoaded', () => {
+    initLanguage();
+    initCategoryFilter();
+    initForm();
+    initNav();
+    renderProducts('all');
+});
+</script>
+</body>
+</html>
